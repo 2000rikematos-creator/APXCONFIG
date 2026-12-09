@@ -23,6 +23,7 @@ typedef struct
     int id;
     const char *option;
     bool isAvailable;
+    int price;
 } Option;
 
 // Define a estrutura Car para armazenar as informações do carro configurado
@@ -187,17 +188,22 @@ int checkStock(Car car, bool isEng)
     while (1)
     {
         system("cls");
-        printf("%s %s\n",isEng ? "Model:":"Modelo:", car.model.option);
-        printf("%s %s\n",isEng ? "Color:":"Cor:", car.color.option);
-        printf("%s %s\n",isEng ? "Rims:":"Jantes:", car.rims.option);
-        printf("%s %s\n",isEng ? "Windows:":"janelas:", car.windows.option);
-        printf("%s %s\n",isEng ? "Bodykit:":"Kit:", car.kit.option);
-        printf("%s %s\n",isEng ? "Seats:":"Bancos:", car.seats.option);
-        printf("%s %s\n",isEng ? "Radio:":"Rádio:", car.radio.option);
-        printf("%s %s\n",isEng ? "Dashboard:":"Mostrador:", car.dashboard.option);
-        printf("%s %s\n",isEng ? "Motor:":"Motor:", car.motor.option);
-        printf("%s %d\n",isEng ? "Delivery time:":"Tempo para entrega:", deliveryTime + assemblingMargin);
-        printf("%s %d\n",isEng ? "Final price:":"Preço final:", finalPrice);
+        printf("--------------------------------------------------------\n");
+        printf("                        %s                                  \n",isEng? "Order Summary":"Resumo do pedido");
+         printf("--------------------------------------------------------\n");
+        printf("%-14s %s\n",isEng ? "Model:":"Modelo:", car.model.option);
+        printf("%-14s %s\n",isEng ? "Color:":"Cor:", car.color.option);
+        printf("%-14s %s\n",isEng ? "Rims:":"Jantes:", car.rims.option);
+        printf("%-14s %s\n",isEng ? "Windows:":"janelas:", car.windows.option);
+        printf("%-14s %s\n",isEng ? "Bodykit:":"Kit:", car.kit.option);
+        printf("%-14s %s\n",isEng ? "Seats:":"Bancos:", car.seats.option);
+        printf("%-14s %s\n",isEng ? "Radio:":"Rádio:", car.radio.option);
+        printf("%-14s %s\n",isEng ? "Dashboard:":"Mostrador:", car.dashboard.option);
+        printf("%-14s %s\n",isEng ? "Motor:":"Motor:", car.motor.option);
+        printf("-----------------------------------------------------------\n");
+        printf("%-14s %d %s\n",isEng ? "Delivery time:":"Tempo para entrega:", deliveryTime + assemblingMargin, isEng ? "days":"dias");
+        printf("%-14s %d€\n",isEng ? "Final price:":"Preço final:", finalPrice);
+        printf("-----------------------------------------------------------\n");
         printf("%s %s\n", currentSelection == 0 ? ">" : " ", "Go back");
         printf("%s %s\n", currentSelection == 1 ? ">" : " ", "Confirm");
         int c = _getch();
@@ -230,7 +236,7 @@ int menu(const char *title, Option options[], int quantOptions,bool isEng)
         printf("%s\n", title);
         for (int i = 0; i < quantOptions; i++)
         {
-            printf("%s %s %s\n", i == currentSelection ? ">" : " ", options[i].option, !options[i].isAvailable ? isEng ?"(Not in stock)":"(Fora de stock)" : "");
+            printf("%s %s %d€ %s\n", i == currentSelection ? ">" : " ", options[i].option, options[i].price, !options[i].isAvailable ? isEng ?"(Not in stock)":"(Fora de stock)" : "");
         }
 
         int c = _getch();
@@ -298,10 +304,10 @@ int main(void)
         {3, isEng ? "Windows" : "Janelas", true,},
         {4, isEng ? "Next" : "Próximo", true}};
     Option colors[QUANT_COLORS] = {
-        {1, isEng ? "Black hawk" : "Falcão negro", colorStock[0][1] > 0},
-        {2, isEng ? "Atlantic blue" : "Azul atlântico", colorStock[1][1] > 0},
-        {3, isEng ? "Polar white" : "Branco polar", colorStock[2][1] > 0},
-        {4, isEng ? "Apex green (Limited) +1000€" : "Verde predador (Limitada) +1000€", colorStock[3][1] > 0}};
+        {1, isEng ? "Black hawk" : "Falcão negro", colorStock[0][1] > 0, colorStock[0][2]},
+        {2, isEng ? "Atlantic blue" : "Azul atlântico", colorStock[1][1] > 0,colorStock[1][2]},
+        {3, isEng ? "Polar white" : "Branco polar", colorStock[2][1] > 0,colorStock[2][2]},
+        {4, isEng ? "Apex green (Limited) +1000€" : "Verde predador (Limitada) +1000€", colorStock[3][1] > 0,colorStock[3][2]}};
 
     Option rims[QUANT_RIMS] = {
         {1, isEng ? "Default" : "Origem", rimStock[0][1] > 0},
@@ -637,8 +643,6 @@ currentSelection = 0;
         break;
     } 
 }
-
-
 
     return 0;
 }
