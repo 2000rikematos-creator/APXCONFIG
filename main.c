@@ -22,27 +22,31 @@ typedef struct
 {
     int id;
     const char *option;
+} Option;
+
+typedef struct {
+    Option option;
     bool isAvailable;
     int price;
-} Option;
+} CarPartOption;
 
 // Define a estrutura Car para armazenar as informações do carro configurado
 typedef struct
 {
-    Option model;
-    Option color;
-    Option rims;
-    Option windows;
-    Option seats;
-    Option radio;
-    Option dashboard;
-    Option kit;
-    Option motor;
+    CarPartOption model;
+    CarPartOption color;
+    CarPartOption rims;
+    CarPartOption windows;
+    CarPartOption seats;
+    CarPartOption radio;
+    CarPartOption dashboard;
+    CarPartOption kit;
+    CarPartOption motor;
     int price;
 } Car;
 
 
-Option langs[QUANT_LANGS] = {{1, "PT", true}, {2, "ENG", true}, {3, "Quit", true}};
+Option langs[QUANT_LANGS] = {{1, "PT"}, {2, "ENG"}, {3, "Quit"}};
 
 int currentSelection = 0;
 
@@ -107,80 +111,80 @@ int checkStock(Car car, bool isEng)
     // Matriz do stock
     // id 0, quantidade 1, preço 2, prazo 3
 
-    if (colorStock[car.rims.id - 1][1] < 1)
+    if (colorStock[car.color.option.id - 1][1] < 1)
     {
-        if (colorStock[car.color.id - 1][3] > deliveryTime)
+        if (colorStock[car.color.option.id - 1][3] > deliveryTime)
         {
-            deliveryTime = colorStock[car.rims.id - 1][3];
+            deliveryTime = colorStock[car.color.option.id - 1][3];
         }
     };
-    finalPrice = finalPrice + colorStock[car.color.id - 1][2];
+    finalPrice = finalPrice + colorStock[car.color.option.id - 1][2];
 
-    if (rimStock[car.rims.id - 1][1] < 1)
+    if (rimStock[car.rims.option.id - 1][1] < 1)
     {
-        if (rimStock[car.rims.id - 1][3] > deliveryTime)
+        if (rimStock[car.rims.option.id - 1][3] > deliveryTime)
         {
-            deliveryTime = rimStock[car.rims.id - 1][3];
+            deliveryTime = rimStock[car.rims.option.id - 1][3];
         };
     };
-    finalPrice = finalPrice + rimStock[car.rims.id - 1][2];
+    finalPrice = finalPrice + rimStock[car.rims.option.id - 1][2];
 
-    if (windowStock[car.windows.id - 1][1] < 1)
+    if (windowStock[car.windows.option.id - 1][1] < 1)
     {
-        if (windowStock[car.windows.id - 1][3] > deliveryTime)
+        if (windowStock[car.windows.option.id - 1][3] > deliveryTime)
         {
-            deliveryTime = windowStock[car.windows.id - 1][3];
+            deliveryTime = windowStock[car.windows.option.id - 1][3];
         };
     };
-    finalPrice = finalPrice + windowStock[car.windows.id - 1][2];
+    finalPrice = finalPrice + windowStock[car.windows.option.id - 1][2];
 
-    if (seatStock[car.seats.id - 1][1] < 1)
+    if (seatStock[car.seats.option.id - 1][1] < 1)
     {
-        if (seatStock[car.seats.id - 1][3] > deliveryTime)
+        if (seatStock[car.seats.option.id - 1][3] > deliveryTime)
         {
-            deliveryTime = seatStock[car.seats.id - 1][3];
+            deliveryTime = seatStock[car.seats.option.id - 1][3];
         };
     };
-    finalPrice = finalPrice + seatStock[car.seats.id - 1][2];
+    finalPrice = finalPrice + seatStock[car.seats.option.id - 1][2];
 
-    if (radioStock[car.radio.id - 1][1] < 1)
+    if (radioStock[car.radio.option.id - 1][1] < 1)
     {
-        if (radioStock[car.radio.id - 1][3] > deliveryTime)
+        if (radioStock[car.radio.option.id - 1][3] > deliveryTime)
         {
-            deliveryTime = radioStock[car.radio.id - 1][3];
+            deliveryTime = radioStock[car.radio.option.id - 1][3];
         };
     };
-    finalPrice = finalPrice + radioStock[car.radio.id - 1][2];
+    finalPrice = finalPrice + radioStock[car.radio.option.id - 1][2];
 
-    if (dashboardStock[car.dashboard.id - 1][1] < 1)
+    if (dashboardStock[car.dashboard.option.id - 1][1] < 1)
     {
-        if (dashboardStock[car.dashboard.id - 1][3] > deliveryTime)
+        if (dashboardStock[car.dashboard.option.id - 1][3] > deliveryTime)
         {
-            deliveryTime = dashboardStock[car.rims.id - 1][3];
+            deliveryTime = dashboardStock[car.rims.option.id - 1][3];
         };
     };
 
-    finalPrice = finalPrice + dashboardStock[car.dashboard.id - 1][2];
+    finalPrice = finalPrice + dashboardStock[car.dashboard.option.id - 1][2];
     
-    if (kitStock[car.kit.id - 1][1] < 1)
+    if (kitStock[car.kit.option.id - 1][1] < 1)
     {
-        if (kitStock[car.kit.id - 1][3] > deliveryTime)
+        if (kitStock[car.kit.option.id - 1][3] > deliveryTime)
         {
-            deliveryTime = kitStock[car.kit.id - 1][3];
+            deliveryTime = kitStock[car.kit.option.id - 1][3];
         };
     };
 
-    finalPrice = finalPrice + kitStock[car.kit.id - 1][2];
+    finalPrice = finalPrice + kitStock[car.kit.option.id - 1][2];
 
-    if (motorStock[car.motor.id - 1][1] < 1)
+    if (motorStock[car.motor.option.id - 1][1] < 1)
     {
-        if (motorStock[car.motor.id - 1][3] > deliveryTime)
+        if (motorStock[car.motor.option.id - 1][3] > deliveryTime)
         {
-            deliveryTime = motorStock[car.motor.id - 1][3];
+            deliveryTime = motorStock[car.motor.option.id - 1][3];
         };
     };
 
-    finalPrice = finalPrice + motorStock[car.motor.id - 1][2];
+    finalPrice = finalPrice + motorStock[car.motor.option.id - 1][2];
 
    
     currentSelection = 0;
@@ -191,21 +195,23 @@ int checkStock(Car car, bool isEng)
         printf("--------------------------------------------------------\n");
         printf("                        %s                                  \n",isEng? "Order Summary":"Resumo do pedido");
          printf("--------------------------------------------------------\n");
-        printf("%-14s %s\n",isEng ? "Model:":"Modelo:", car.model.option);
-        printf("%-14s %s\n",isEng ? "Color:":"Cor:", car.color.option);
-        printf("%-14s %s\n",isEng ? "Rims:":"Jantes:", car.rims.option);
-        printf("%-14s %s\n",isEng ? "Windows:":"janelas:", car.windows.option);
-        printf("%-14s %s\n",isEng ? "Bodykit:":"Kit:", car.kit.option);
-        printf("%-14s %s\n",isEng ? "Seats:":"Bancos:", car.seats.option);
-        printf("%-14s %s\n",isEng ? "Radio:":"Rádio:", car.radio.option);
-        printf("%-14s %s\n",isEng ? "Dashboard:":"Mostrador:", car.dashboard.option);
-        printf("%-14s %s\n",isEng ? "Motor:":"Motor:", car.motor.option);
+        printf("%-10s %-35s %5d€\n",isEng ? "Model:":"Modelo:", car.model.option.option, car.model.price);
+        printf("%-10s %-35s %5d€ %d\n",isEng ? "Color:":"Cor:", car.color.option.option, car.color.price, colorStock[car.color.option.id-1][1] < 1 ? colorStock[car.color.option.id-1][3] : 0);
+        printf("%-10s %-35s %5d€ %d\n",isEng ? "Rims:":"Jantes:", car.rims.option.option,car.rims.price, rimStock[car.rims.option.id-1][1] < 1 ? rimStock[car.rims.option.id-1][3] : 0);
+        printf("%-10s %-35s %5d€ %d\n",isEng ? "Windows:":"janelas:", car.windows.option.option,car.windows.price,windowStock[car.windows.option.id-1][1]<1 ? windowStock[car.windows.option.id-1][3] : 0);
+        printf("%-10s %-35s %5d€ %d\n",isEng ? "Bodykit:":"Kit:", car.kit.option.option,car.kit.price,kitStock[car.kit.option.id-1][1]<1 ? kitStock[car.kit.option.id-1][3] : 0);
+        printf("%-10s %-35s %5d€ %d\n",isEng ? "Seats:":"Bancos:", car.seats.option.option,car.seats.price,seatStock[car.seats.option.id-1][1]<1 ? seatStock[car.seats.option.id-1][3] : 0);
+        printf("%-10s %-35s %5d€ %d\n",isEng ? "Radio:":"Rádio:", car.radio.option.option,car.radio.price,radioStock[car.radio.option.id-1][1]<1 ? radioStock[car.radio.option.id-1][3] : 0);
+        printf("%-10s %-35s %5d€ %d\n",isEng ? "Dashboard:":"Mostrador:", car.dashboard.option.option,car.dashboard.price,dashboardStock[car.dashboard.option.id-1][1]<1 ? dashboardStock[car.dashboard.option.id-1][3] : 0);
+        printf("%-10s %-35s %5d€ %d\n",isEng ? "Motor:":"Motor:", car.motor.option.option, car.motor.price,motorStock[car.motor.option.id-1][1]<1 ? motorStock[car.motor.option.id-1][3] : 0);
         printf("-----------------------------------------------------------\n");
-        printf("%-14s %d %s\n",isEng ? "Delivery time:":"Tempo para entrega:", deliveryTime + assemblingMargin, isEng ? "days":"dias");
-        printf("%-14s %d€\n",isEng ? "Final price:":"Preço final:", finalPrice);
+        printf("%s %42d€\n",isEng ? "Subtotal:":"Subtotal:", finalPrice);
+        printf("%s %45.2f€\n",isEng ? "Taxes:":"Imposto:", finalPrice*0.23);
+        printf("%s %45.2f€\n",isEng ? "Total:":"Total:", finalPrice + finalPrice*0.23);
+        printf("%s %33d %s\n",isEng ? "Delivery time:":"Tempo para entrega:", deliveryTime + assemblingMargin, isEng ? "days":"dias");
         printf("-----------------------------------------------------------\n");
-        printf("%s %s\n", currentSelection == 0 ? ">" : " ", "Go back");
-        printf("%s %s\n", currentSelection == 1 ? ">" : " ", "Confirm");
+        printf("                        %s %s                              \n", currentSelection == 0 ? ">" : " ", "Go back");
+        printf("                        %s %s                              \n", currentSelection == 1 ? ">" : " ", "Confirm");
         int c = _getch();
         if (c == 224)
         {
@@ -227,16 +233,51 @@ int checkStock(Car car, bool isEng)
     return currentSelection;
 }
 
-int menu(const char *title, Option options[], int quantOptions,bool isEng)
+int partSelector(const char *title, CarPartOption options[], int quantOptions,bool isEng){
+     while (1)
+    {
+        system("cls");
+        printf("%s\n", title);
+        printf("---------------------------------------------\n");
+        for (int i = 0; i < quantOptions; i++)
+        {
+            printf("%s %-35s %d€ %15s\n", i == currentSelection ? ">" : " ", options[i].option.option, options[i].price, !options[i].isAvailable ? isEng ?"(Not in stock)":"(Fora de stock)" : "");
+        }
+
+        int c = _getch();
+
+        if (c == 224)
+        {
+            c = _getch();
+
+            if (c == 72 && currentSelection > 0)
+            {
+                currentSelection--;
+            }
+            if (c == 80 && currentSelection < quantOptions - 1)
+            {
+                currentSelection++;
+            }
+        }
+
+        else if (c == 13)
+        {
+            return currentSelection;
+        }
+    }
+}
+
+int menu(const char *title, Option options[], int quantOptions)
 {
 
     while (1)
     {
         system("cls");
         printf("%s\n", title);
+        printf("---------------------------------------------\n");
         for (int i = 0; i < quantOptions; i++)
         {
-            printf("%s %s %d€ %s\n", i == currentSelection ? ">" : " ", options[i].option, options[i].price, !options[i].isAvailable ? isEng ?"(Not in stock)":"(Fora de stock)" : "");
+            printf("%s %s\n", i == currentSelection ? ">" : " ", options[i].option);
         }
 
         int c = _getch();
@@ -274,7 +315,7 @@ int main(void)
 
     bool isEng = true;
 
-    int selectLanguage = menu("Welcome to APX, please select the language", langs, QUANT_LANGS,isEng);
+    int selectLanguage = menu("Welcome to APX, please select the language", langs, QUANT_LANGS);
 
     switch (selectLanguage)
     {
@@ -294,62 +335,62 @@ int main(void)
     currentSelection = 0;
     system("cls");
 
-    Option modelos[QUANT_MODELOS] = {
-        {1, isEng ? "Classe A (starting at 80000€)" : "Classe A (80000€ base)", true},
+    CarPartOption modelos[QUANT_MODELOS] = {
+        {1, isEng ? "Classe A" : "Classe A", true,80000},
         {2, isEng ? "In development" : "Em desenvolvimento", true}};
 
     Option exterior[QUANT_OPT_EXTERIOR] = {
-        {1, isEng ? "Color" : "Cor", true},
-        {2, isEng ? "Rims" : "Jantes", true,},
-        {3, isEng ? "Windows" : "Janelas", true,},
-        {4, isEng ? "Next" : "Próximo", true}};
-    Option colors[QUANT_COLORS] = {
+        {1, isEng ? "Color" : "Cor"},
+        {2, isEng ? "Rims" : "Jantes"},
+        {3, isEng ? "Windows" : "Janelas"},
+        {4, isEng ? "Next" : "Próximo"}};
+    CarPartOption colors[QUANT_COLORS] = {
         {1, isEng ? "Black hawk" : "Falcão negro", colorStock[0][1] > 0, colorStock[0][2]},
         {2, isEng ? "Atlantic blue" : "Azul atlântico", colorStock[1][1] > 0,colorStock[1][2]},
         {3, isEng ? "Polar white" : "Branco polar", colorStock[2][1] > 0,colorStock[2][2]},
-        {4, isEng ? "Apex green (Limited) +1000€" : "Verde predador (Limitada) +1000€", colorStock[3][1] > 0,colorStock[3][2]}};
+        {4, isEng ? "Apex green (Limited)" : "Verde predador (Limitada)", colorStock[3][1] > 0,colorStock[3][2]}};
 
-    Option rims[QUANT_RIMS] = {
-        {1, isEng ? "Default" : "Origem", rimStock[0][1] > 0},
-        {2, isEng ? "Launch Edition (Limited) +700€" : "Edição de lançamento (Limitadas) +700€", rimStock[1][1] > 0},
-        {3, isEng ? "Japan Racing +1000€" : "Japan Racing +1000€", rimStock[2][1] > 0}};
-    Option windows[QUANT_WINDOWS] = {
-        {1, isEng ? "Regular" : "Normais", windowStock[0][1] > 0},
-        {2, isEng ? "Tinted +500€" : "Escurecidas +500€", windowStock[1][1] > 0}};
+    CarPartOption rims[QUANT_RIMS] = {
+        {1, isEng ? "Default" : "Origem", rimStock[0][1] > 0,rimStock[0][2]},
+        {2, isEng ? "Launch Edition (Limited)" : "Edição de lançamento (Limitadas)", rimStock[1][1] > 0,rimStock[1][2]},
+        {3, isEng ? "Japan Racing" : "Japan Racing", rimStock[2][1] > 0,rimStock[2][2]}};
+    CarPartOption windows[QUANT_WINDOWS] = {
+        {1, isEng ? "Regular" : "Normais", windowStock[0][1] > 0,windowStock[0][2]},
+        {2, isEng ? "Tinted" : "Escurecidas", windowStock[1][1] > 0,windowStock[1][2]}};
 
     Option interior[QUANT_OPT_INTERIOR] = {
-        {1, isEng ? "Seats" : "Bancos", true},
-        {2, isEng ? "Radio" : "Rádio", true},
-        {3, isEng ? "Dashboard" : "Mostrador", true},
-        {4, isEng ? "Next" : "Próximo", true}};
+        {1, isEng ? "Seats" : "Bancos"},
+        {2, isEng ? "Radio" : "Rádio"},
+        {3, isEng ? "Dashboard" : "Mostrador"},
+        {4, isEng ? "Next" : "Próximo"}};
 
-    Option seats[QUANT_SEATS] = {
-        {1, isEng ? "Default" : "Originais", seatStock[0][1] > 0},
-        {2, isEng ? "Leather seats +200€" : "Bancos de couro +200€", seatStock[1][1] > 0},
-        {3, isEng ? "Alcantara Bucket seats +1000€" : "Bancos baquet de Alcantara +1000€", seatStock[2][1] > 0}};
+    CarPartOption seats[QUANT_SEATS] = {
+        {1, isEng ? "Default" : "Originais", seatStock[0][1] > 0,seatStock[0][2]},
+        {2, isEng ? "Leather seats" : "Bancos de couro", seatStock[1][1] > 0,seatStock[1][2]},
+        {3, isEng ? "Alcantara Bucket seats" : "Bancos baquet de Alcantara", seatStock[2][1] > 0,seatStock[2][2]}};
 
-    Option radio[QUANT_RADIO] = {
-        {1, isEng ? "Default" : "Original", radioStock[0][1] > 0},
-        {2, isEng ? "2DIN Radio +100€" : "2DIN Rádio +100€", radioStock[1][1] > 0},
-        {3, isEng ? "Android Auto/CarPlay +300€" : "Android Auto/CarPlay +300€", radioStock[2][1] > 0}};
+    CarPartOption radio[QUANT_RADIO] = {
+        {1, isEng ? "Default" : "Original", radioStock[0][1] > 0,radioStock[0][2]},
+        {2, isEng ? "2DIN Radio" : "2DIN Rádio", radioStock[1][1] > 0,radioStock[1][2]},
+        {3, isEng ? "Android Auto/CarPlay" : "Android Auto/CarPlay", radioStock[2][1] > 0,radioStock[2][2]}};
 
-    Option dashboard[QUANT_DASHBOARD] = {
-        {1, isEng ? "Default" : "Original", dashboardStock[0][1] > 0},
-        {2, isEng ? "Sport +1000€" : "Desportivo +1000€", dashboardStock[1][1] > 0}};
+    CarPartOption dashboard[QUANT_DASHBOARD] = {
+        {1, isEng ? "Default" : "Original", dashboardStock[0][1] > 0,dashboardStock[0][2]},
+        {2, isEng ? "Sport" : "Desportivo", dashboardStock[1][1] > 0,dashboardStock[1][2]}};
 
     Option extras[QUANT_OPT_EXTRAS] = {
-        {1, isEng ? "Bodykit" : "Kit de carroçaria",true},
-        {2, isEng ? "Engine" : "Motor",true},
-        {3, isEng ? "Next" : "Próximo",true}};
+        {1, isEng ? "Bodykit" : "Kit de carroçaria"},
+        {2, isEng ? "Engine" : "Motor"},
+        {3, isEng ? "Next" : "Próximo"}};
 
-    Option kit[QUANT_KIT] = {
-        {1, isEng ? "Default" : "Original", kitStock[0][1] > 1},
-        {2, isEng ? "Sport Package +1000€" : "Pacote desportivo +1000€", kitStock[1][1]>1}};
+    CarPartOption kit[QUANT_KIT] = {
+        {1, isEng ? "Default" : "Original", kitStock[0][1] > 1,kitStock[0][2]},
+        {2, isEng ? "Sport Package" : "Pacote desportivo", kitStock[1][1]>1,kitStock[1][2]}};
 
-    Option motor[QUANT_MOTOR] = {
-        {1, isEng ? "Default 1.6L Diesel" : "1.6L Diesel",motorStock[0][1]>1},
-        {2, isEng ? "2.0L Turbo Petrol +2000€" : "2.0L Turbo Gasolina +2000€",motorStock[1][1]>1},
-        {3, isEng ? "3.5L V8 Petrol +4000€" : "3.5L V8 Gasolina +4000€",motorStock[2][1]>1}};
+    CarPartOption motor[QUANT_MOTOR] = {
+        {1, isEng ? "Default 1.6L Diesel" : "1.6L Diesel",motorStock[0][1]>1,motorStock[0][2]},
+        {2, isEng ? "2.0L Turbo Petrol" : "2.0L Turbo Gasolina",motorStock[1][1]>1,motorStock[1][2]},
+        {3, isEng ? "3.5L V8 Petrol" : "3.5L V8 Gasolina",motorStock[2][1]>1,motorStock[2][2]}};
 
     if (isEng)
     {
@@ -372,7 +413,7 @@ int main(void)
     while (1)
     {
         system("cls");
-        int selectModel = menu(isEng ? "Select the model" : "Seleciona o modelo", modelos, QUANT_MODELOS,isEng);
+        int selectModel = partSelector(isEng ? "Select the model" : "Seleciona o modelo", modelos, QUANT_MODELOS,isEng);
         if (currentSelection == 1)
         {
             system("cls");
@@ -397,24 +438,24 @@ int main(void)
         while (1)
         {
             system("cls");
-            int selectExteriorOption = menu(isEng ? "Okay let's start with the exterior" : "Okay vamos começar pelo exterior", exterior, QUANT_OPT_EXTERIOR,isEng);
+            int selectExteriorOption = menu(isEng ? "Okay let's start with the exterior" : "Okay vamos começar pelo exterior", exterior, QUANT_OPT_EXTERIOR);
             system("cls");
             switch (currentSelection)
             {
             case 0:
-                int selectColor = menu(isEng ? "Color Selection" : "Escolha da cor", colors, QUANT_COLORS,isEng);
+                int selectColor = partSelector(isEng ? "Color Selection" : "Escolha da cor", colors, QUANT_COLORS,isEng);
                 newCar.color = colors[currentSelection];
                 currentSelection = 0;
                 break;
             case 1:
                 currentSelection = 0;
-                int selectRim = menu(isEng ? "Rim Selection" : "Escolha as jantes", rims, QUANT_RIMS,isEng);
+                int selectRim = partSelector(isEng ? "Rim Selection" : "Escolha as jantes", rims, QUANT_RIMS,isEng);
                 newCar.rims = rims[currentSelection];
                 currentSelection = 1;
                 break;
             case 2:
                 currentSelection = 0;
-                int selectWindows = menu(isEng ? "Window Selection" : "Escolha as janelas", windows, QUANT_WINDOWS,isEng);
+                int selectWindows = partSelector(isEng ? "Window Selection" : "Escolha as janelas", windows, QUANT_WINDOWS,isEng);
                 newCar.windows = windows[currentSelection];
                 currentSelection = 2;
                 break;
@@ -429,7 +470,7 @@ int main(void)
             if (currentSelection == 3)
             {
 
-                if (newCar.color.id == 0 || newCar.rims.id == 0 || newCar.windows.id == 0)
+                if (newCar.color.option.id == 0 || newCar.rims.option.id == 0 || newCar.windows.option.id == 0)
                 {
                     printf("%s\n", isEng ? "Please complete the configuration before proceeding" : "Por favor complete a configuração antes de prosseguir");
                     _getch();
@@ -446,14 +487,15 @@ int main(void)
         while (1)
         {
             system("cls");
-
-            printf("%s %s\n", isEng ? "Model:" : "Modelo:", newCar.model.option);
-            printf("%s %s\n", isEng ? "Color:" : "Cor:", newCar.color.option);
-            printf("%s %s\n", isEng ? "Rims:" : "Jantes:", newCar.rims.option);
-            printf("%s %s\n", isEng ? "Windows:" : "Janelas:", newCar.windows.option);
-
-            printf("%s %s\n", currentSelection == 0 ? ">" : " ", isEng ? "Go Back" : "Voltar atrás");
-            printf("%s %s\n", currentSelection == 1 ? ">" : " ", isEng ? "Continue" : "Continuar");
+            printf("---------------------------------------------\n");
+            printf("                    %s                     \n",isEng ? "Exterior" : "Exterior");
+            printf("---------------------------------------------\n");
+            printf("%-10s %-25s %d€\n", isEng ? "Color:" : "Cor:", newCar.color.option.option,newCar.color.price);
+            printf("%-10s %-25s %d€\n", isEng ? "Rims:" : "Jantes:", newCar.rims.option.option,newCar.rims.price);
+            printf("%-10s %-25s %d€\n", isEng ? "Windows:" : "Janelas:", newCar.windows.option.option,newCar.windows.price);
+             printf("---------------------------------------------\n");
+            printf("                  %s %s                     \n", currentSelection == 0 ? ">" : " ", isEng ? "Go Back" : "Voltar atrás");
+            printf("                  %s %s                     \n", currentSelection == 1 ? ">" : " ", isEng ? "Continue" : "Continuar");
 
             int c = _getch();
             if (c == 224)
@@ -488,24 +530,24 @@ int main(void)
         while (1)
         {
             system("cls");
-            int selectInteriorOption = menu(isEng ? "Now let's move on to the interior" : "Agora vamos passar para o interior", interior, QUANT_OPT_INTERIOR,isEng);
+            int selectInteriorOption = menu(isEng ? "Now let's move on to the interior" : "Agora vamos passar para o interior", interior, QUANT_OPT_INTERIOR);
             system("cls");
             switch (currentSelection)
             {
             case 0:
-                int selectSeats = menu(isEng ? "Seat Selection" : "Escolha os bancos", seats, QUANT_SEATS,isEng);
+                int selectSeats = partSelector(isEng ? "Seat Selection" : "Escolha os bancos", seats, QUANT_SEATS,isEng);
                 newCar.seats = seats[currentSelection];
                 currentSelection = 0;
                 break;
             case 1:
                 currentSelection = 0;
-                int selectRadio = menu(isEng ? "Radio Selection" : "Escolha o rádio", radio, QUANT_RADIO,isEng);
+                int selectRadio = partSelector(isEng ? "Radio Selection" : "Escolha o rádio", radio, QUANT_RADIO,isEng);
                 newCar.radio = radio[currentSelection];
                 currentSelection = 1;
                 break;
             case 2:
                 currentSelection = 0;
-                int selectDashboard = menu(isEng ? "Dashboard Selection" : "Escolha o mostrador", dashboard, QUANT_DASHBOARD,isEng);
+                int selectDashboard = partSelector(isEng ? "Dashboard Selection" : "Escolha o mostrador", dashboard, QUANT_DASHBOARD,isEng);
                 newCar.dashboard = dashboard[currentSelection];
                 currentSelection = 2;
                 break;
@@ -516,7 +558,7 @@ int main(void)
 
             if (currentSelection == 3)
             {
-                if (newCar.seats.id == 0 || newCar.radio.id == 0 || newCar.dashboard.id == 0)
+                if (newCar.seats.option.id == 0 || newCar.radio.option.id == 0 || newCar.dashboard.option.id == 0)
                 {
                     printf("%s\n", isEng ? "Please complete the configuration before proceeding" : "Por favor complete a configuração antes de prosseguir");
                     _getch();
@@ -532,12 +574,15 @@ int main(void)
         while (1)
         {
             system("cls");
-            printf("%s %s\n", isEng ? "Seats:" : "Bancos:", newCar.seats.option);
-            printf("%s %s\n", isEng ? "Radio:" : "Rádio:", newCar.radio.option);
-            printf("%s %s\n", isEng ? "Dashboard:" : "Mostrador:", newCar.dashboard.option);
-
-            printf("%s %s\n", currentSelection == 0 ? ">" : " ", isEng ? "Go Back" : "Voltar atrás");
-            printf("%s %s\n", currentSelection == 1 ? ">" : " ", isEng ? "Continue" : "Continuar");
+            printf("---------------------------------------------\n");
+            printf("                    %s                     \n",isEng ? "Interior" : "Interior");
+            printf("---------------------------------------------\n");
+            printf("%-10s %-25s %d€\n", isEng ? "Seats:" : "Bancos:", newCar.seats.option.option, newCar.seats.price);
+            printf("%-10s %-25s %d€\n", isEng ? "Radio:" : "Rádio:", newCar.radio.option.option,newCar.radio.price);
+            printf("%-10s %-25s %d€\n", isEng ? "Dashboard:" : "Mostrador:", newCar.dashboard.option.option,newCar.dashboard.price);
+           printf("---------------------------------------------\n");
+            printf("                  %s %s                     \n", currentSelection == 0 ? ">" : " ", isEng ? "Go Back" : "Voltar atrás");
+            printf("                  %s %s                     \n", currentSelection == 1 ? ">" : " ", isEng ? "Continue" : "Continuar");
 
             int c = _getch();
             if (c == 224)
@@ -572,19 +617,19 @@ while(1){
 currentSelection = 0;
     //seletores extras 
     while(1){
-        int selectExtras = menu(isEng ? "let's move on to the extras":"Vamos avançar para os extras",extras,QUANT_OPT_EXTRAS,isEng);
+        int selectExtras = menu(isEng ? "let's move on to the extras":"Vamos avançar para os extras",extras,QUANT_OPT_EXTRAS);
 
         switch (selectExtras)
         {
         case 0:
             currentSelection = 0;
-            int selectBodykit = menu(isEng ? "Choose a BodyKit":"Escolhe um BodyKit",kit,QUANT_KIT,isEng);
+            int selectBodykit = partSelector(isEng ? "Choose a BodyKit":"Escolhe um BodyKit",kit,QUANT_KIT,isEng);
             newCar.kit = kit[selectBodykit];
             currentSelection = 0;
             break;
         case 1:
         currentSelection = 0;
-            int selectMotor = menu(isEng ? "Choose a motor":"Escolhe um motor",motor,QUANT_MOTOR,isEng);
+            int selectMotor = partSelector(isEng ? "Choose a motor":"Escolhe um motor",motor,QUANT_MOTOR,isEng);
             newCar.motor = motor[selectMotor];
             currentSelection = 1;
             break;
@@ -594,7 +639,7 @@ currentSelection = 0;
     }
 
     if(currentSelection == 2){
-        if(newCar.motor.id == 0 || newCar.kit.id == 0){
+        if(newCar.motor.option.id == 0 || newCar.kit.option.id == 0){
                 system("cls");
                 printf(isEng ? "Please complete the configuration before moving forward":"Por favor complete a configuração antes de continuar");
             _getch();
@@ -607,11 +652,14 @@ currentSelection = 0;
         while (1)
         {
             system("cls");
-            printf("%s %s\n", isEng ? "BodyKit:" : "Bodykit:", newCar.kit.option);
-            printf("%s %s\n", isEng ? "Motor:" : "Motor:", newCar.motor.option);
-
-            printf("%s %s\n", currentSelection == 0 ? ">" : " ", isEng ? "Go Back" : "Voltar atrás");
-            printf("%s %s\n", currentSelection == 1 ? ">" : " ", isEng ? "Continue" : "Continuar");
+             printf("---------------------------------------------\n");
+            printf("                    %s                     \n",isEng ? "Extras" : "Extras");
+            printf("---------------------------------------------\n");
+            printf("%-10s %-25s %d€\n", isEng ? "BodyKit:" : "Bodykit:", newCar.kit.option.option, newCar.kit.price);
+            printf("%-10s %-25s %d€\n", isEng ? "Motor:" : "Motor:", newCar.motor.option.option,newCar.motor.price);
+            printf("---------------------------------------------\n");
+             printf("                  %s %s                     \n", currentSelection == 0 ? ">" : " ", isEng ? "Go Back" : "Voltar atrás");
+             printf("                  %s %s                     \n", currentSelection == 1 ? ">" : " ", isEng ? "Continue" : "Continuar");
 
             int c = _getch();
             if (c == 224)
