@@ -2,6 +2,7 @@
 #include <stdlib.h>
 #include <conio.h>
 #include <windows.h>
+#include <stdbool.h>
 
 //variaveis de quantidades globais
 #define QUANT_LANGS 3
@@ -159,7 +160,7 @@ int menu(const char *title, Option options[], int quantOptions)
 
 
 //funçao para criar o pedido, manda para o vetor de pedidos e retira material do stock
-int order(Car *car, bool isEng){
+void order(Car *car, bool isEng){
 
      Option paymentOptions[QUANT_OPT_INTERIOR] = {
         {1, isEng ? "Bank transfer" : "Transferencia bancaria"},
@@ -225,21 +226,26 @@ int order(Car *car, bool isEng){
     }
 
  
-
-     for (int i = 0; i < 10; i++)
+    if(orders[9].id == 0){
+       for (int i = 0; i < 10; i++)
     {
         if(orders[i].id == 0){
             car->id = i+1;
             orders[i] = *car;
             break;
         }
+    } 
+    }else{
+        printf("%s",isEng ? "At full capacity, this order will not be fullfilled":"Capacidade máxima atingida, nao será possivel concluir esta encomenda");
+        _getch();
     }
+     
     
 
 };
 
 //funcao para mostrar um pedido especifico da lista de pedidos, aceita argumento do tipo car e da print
-int orderSummary(Car car, bool isEng){
+void orderSummary(Car car, bool isEng){
      printf("--------------------------------------------------------\n");
         printf("                        %s                                  \n",isEng? "Order Summary":"Resumo do pedido");
          printf("--------------------------------------------------------\n");
@@ -468,8 +474,8 @@ int main(void)
     //nao está no inicio do programa porque precisavamos da variavel da lingua para saber qual lingua usar
 
     CarPartOption modelos[QUANT_MODELOS] = {
-        {1, isEng ? "Classe A" : "Classe A", &modelStock[0][1],modelStock[0][2]},
-        {2, isEng ? "In development" : "Em desenvolvimento", &modelStock[1][1]}};
+        {{1, isEng ? "Classe A" : "Classe A"}, &modelStock[0][1],modelStock[0][2]},
+        {{2, isEng ? "In development" : "Em desenvolvimento"}, &modelStock[1][1]}};
 
     Option exterior[QUANT_OPT_EXTERIOR] = {
         {1, isEng ? "Color" : "Cor"},
@@ -477,18 +483,18 @@ int main(void)
         {3, isEng ? "Windows" : "Janelas"},
         {4, isEng ? "Next" : "Próximo"}};
     CarPartOption colors[QUANT_COLORS] = {
-        {1, isEng ? "Black hawk" : "Falcao negro", &colorStock[0][1], colorStock[0][2]},
-        {2, isEng ? "Atlantic blue" : "Azul atlantico", &colorStock[1][1],colorStock[1][2]},
-        {3, isEng ? "Polar white" : "Branco polar", &colorStock[2][1],colorStock[2][2]},
-        {4, isEng ? "Apex green (Limited)" : "Verde predador (Limitada)", &colorStock[3][1],colorStock[3][2]}};
+        {{1, isEng ? "Black hawk" : "Falcao negro"}, &colorStock[0][1], colorStock[0][2]},
+        {{2, isEng ? "Atlantic blue" : "Azul atlantico"}, &colorStock[1][1],colorStock[1][2]},
+        {{3, isEng ? "Polar white" : "Branco polar"}, &colorStock[2][1],colorStock[2][2]},
+        {{4, isEng ? "Apex green (Limited)" : "Verde predador (Limitada)"}, &colorStock[3][1],colorStock[3][2]}};
 
     CarPartOption rims[QUANT_RIMS] = {
-        {1, isEng ? "Default" : "Origem", &rimStock[0][1],rimStock[0][2]},
-        {2, isEng ? "Launch Edition (Limited)" : "Edicao de lancamento (Limitadas)", &rimStock[1][1],rimStock[1][2]},
-        {3, isEng ? "Japan Racing" : "Japan Racing", &rimStock[2][1],rimStock[2][2]}};
+        {{1, isEng ? "Default" : "Origem"}, &rimStock[0][1],rimStock[0][2]},
+        {{2, isEng ? "Launch Edition (Limited)" : "Edicao de lancamento (Limitadas)"}, &rimStock[1][1],rimStock[1][2]},
+        {{3, isEng ? "Japan Racing" : "Japan Racing"}, &rimStock[2][1],rimStock[2][2]}};
     CarPartOption windows[QUANT_WINDOWS] = {
-        {1, isEng ? "Regular" : "Normais", &windowStock[0][1],windowStock[0][2]},
-        {2, isEng ? "Tinted" : "Escurecidas", &windowStock[1][1],windowStock[1][2]}};
+        {{1, isEng ? "Regular" : "Normais"}, &windowStock[0][1],windowStock[0][2]},
+        {{2, isEng ? "Tinted" : "Escurecidas"}, &windowStock[1][1],windowStock[1][2]}};
 
     Option interior[QUANT_OPT_INTERIOR] = {
         {1, isEng ? "Seats" : "Bancos"},
@@ -497,18 +503,18 @@ int main(void)
         {4, isEng ? "Next" : "Próximo"}};
 
     CarPartOption seats[QUANT_SEATS] = {
-        {1, isEng ? "Default" : "Originais", &seatStock[0][1],seatStock[0][2]},
-        {2, isEng ? "Leather seats" : "Bancos de couro", &seatStock[1][1],seatStock[1][2]},
-        {3, isEng ? "Alcantara Bucket seats" : "Bancos baquet de Alcantara", &seatStock[2][1],seatStock[2][2]}};
+        {{1, isEng ? "Default" : "Originais"}, &seatStock[0][1],seatStock[0][2]},
+        {{2, isEng ? "Leather seats" : "Bancos de couro"}, &seatStock[1][1],seatStock[1][2]},
+        {{3, isEng ? "Alcantara Bucket seats" : "Bancos baquet de Alcantara"}, &seatStock[2][1],seatStock[2][2]}};
 
     CarPartOption radio[QUANT_RADIO] = {
-        {1, isEng ? "Default" : "Original", &radioStock[0][1],radioStock[0][2]},
-        {2, isEng ? "2DIN Radio" : "2DIN Radio", &radioStock[1][1],radioStock[1][2]},
-        {3, isEng ? "Android Auto/CarPlay" : "Android Auto/CarPlay", &radioStock[2][1],radioStock[2][2]}};
+        {{1, isEng ? "Default" : "Original"}, &radioStock[0][1],radioStock[0][2]},
+        {{2, isEng ? "2DIN Radio" : "2DIN Radio"}, &radioStock[1][1],radioStock[1][2]},
+        {{3, isEng ? "Android Auto/CarPlay" : "Android Auto/CarPlay"}, &radioStock[2][1],radioStock[2][2]}};
 
     CarPartOption dashboard[QUANT_DASHBOARD] = {
-        {1, isEng ? "Default" : "Original", &dashboardStock[0][1],dashboardStock[0][2]},
-        {2, isEng ? "Sport" : "Desportivo", &dashboardStock[1][1],dashboardStock[1][2]}};
+        {{1, isEng ? "Default" : "Original"}, &dashboardStock[0][1],dashboardStock[0][2]},
+        {{2, isEng ? "Sport" : "Desportivo"}, &dashboardStock[1][1],dashboardStock[1][2]}};
 
     Option extras[QUANT_OPT_EXTRAS] = {
         {1, isEng ? "Bodykit" : "Kit de carrocaria"},
@@ -516,22 +522,28 @@ int main(void)
         {3, isEng ? "Next" : "Próximo"}};
 
     CarPartOption kit[QUANT_KIT] = {
-        {1, isEng ? "Default" : "Original", &kitStock[0][1],kitStock[0][2]},
-        {2, isEng ? "Sport Package" : "Pacote desportivo", &kitStock[1][1],kitStock[1][2]}};
+        {{1, isEng ? "Default" : "Original"}, &kitStock[0][1],kitStock[0][2]},
+        {{2, isEng ? "Sport Package" : "Pacote desportivo"}, &kitStock[1][1],kitStock[1][2]}};
 
     CarPartOption motor[QUANT_MOTOR] = {
-        {1, isEng ? "Default 1.6L Diesel" : "1.6L Diesel",&motorStock[0][1],motorStock[0][2]},
-        {2, isEng ? "2.0L Turbo Petrol" : "2.0L Turbo Gasolina",&motorStock[1][1],motorStock[1][2]},
-        {3, isEng ? "3.5L V8 Petrol" : "3.5L V8 Gasolina",&motorStock[2][1],motorStock[2][2]}};
+        {{1, isEng ? "Default 1.6L Diesel" : "1.6L Diesel"},&motorStock[0][1],motorStock[0][2]},
+        {{2, isEng ? "2.0L Turbo Petrol" : "2.0L Turbo Gasolina"},&motorStock[1][1],motorStock[1][2]},
+        {{3, isEng ? "3.5L V8 Petrol" : "3.5L V8 Gasolina"},&motorStock[2][1],motorStock[2][2]}};
 
     
 
     //inicio do configurador
      while(1){
+        system("cls");
+        if(orders[9].id != 0){
+            printf("%s\n",isEng ? "Currently at full capacity, no more orders can be fullfilled":"Capacidade máxima atingida, não vai ser possivel completar mais encomendas");
+            _getch();
+        }
         //carro inicializado com todos os valor a 0
         Car newCar = {0};
         //menu inicial
         while(1){
+            system("cls");
             currentSelection = 0;
             while(1){
             system("cls");
@@ -622,7 +634,7 @@ int main(void)
             system("cls");
             printf(isEng ? "Stay tuned for updates soon\n" : "Fica atento para novidades em breve\n");
             printf(isEng ? "Press any key to go back\n" : "Prime qualquer tecla para voltar atrás\n");
-            int c = _getch();
+            _getch();
         }
         else
         {
@@ -919,10 +931,10 @@ currentSelection = 0;
         int c = _getch();
         if(c == 224){
             c = _getch();
-            if(c == 72 & currentSelection > 0){
+            if(c == 72 && currentSelection > 0){
                 currentSelection--;
             };
-            if(c == 80 & currentSelection < 1){
+            if(c == 80 && currentSelection < 1){
                 currentSelection++;
             }
         }else if(c == 13){
