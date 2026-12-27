@@ -121,6 +121,58 @@ int motorStock[3][4] = {
     {3, 2, 4000, 35}  // 3.5L V8 Petrol +4000€
 };
 
+//deteta á, à, â, ã, ç, é, ê, í, ó, ô, õ, ú, ü
+
+int sepecialCars(const char *word){
+    int count = 0;
+    
+      
+    if(strstr(word,"á") != NULL){
+        count++;
+       }
+        if(strstr(word,"à") != NULL){
+        count++;
+       }
+        if(strstr(word,"â") != NULL){
+        count++;
+       }
+       if(strstr(word,"ã") != NULL){
+        count++;
+       }
+       if(strstr(word,"é") != NULL){
+        count++;
+       }
+       if(strstr(word,"ê") != NULL){
+        count++;
+       }
+       if(strstr(word,"í") != NULL){
+        count++;
+       }
+       if(strstr(word,"ó") != NULL){
+        count++;
+       }
+       if(strstr(word,"ô") != NULL){
+        count++;
+       }
+       if(strstr(word,"õ") != NULL){
+        count++;
+       }
+       if(strstr(word,"ú") != NULL){
+        count++;
+       }
+       if(strstr(word,"ç") != NULL){
+        count++;
+       }
+
+
+
+
+       
+
+    
+    return count;
+}
+
 // funçao para criar menus, com titulo e opcoes dinamicas
 int menu(const char *title, Option options[], int quantOptions)
 {
@@ -162,9 +214,9 @@ void order(Car *car, bool isEng)
 {
 
     Option paymentOptions[QUANT_OPT_INTERIOR] = {
-        {1, isEng ? "Bank transfer" : "Transferencia bancaria"},
-        {2, isEng ? "Cash" : "Numerario"},
-        {3, isEng ? "Credit" : "Credito"}};
+        {1, isEng ? "Bank transfer" : "Transferencia bancária"},
+        {2, isEng ? "Cash" : "Numerário"},
+        {3, isEng ? "Credit" : "Crédito"}};
 
     if (colorStock[car->color.option.id - 1][1] > 0)
     {
@@ -236,7 +288,7 @@ void order(Car *car, bool isEng)
     }
     else
     {
-        printf("%s", isEng ? "At full capacity, this order will not be fullfilled" : "Capacidade máxima atingida, nao será possivel concluir esta encomenda");
+        printf("%s", isEng ? "Currently at full capacity, this order will not be fullfilled" : "Capacidade máxima atingida, nao será possivel concluir esta encomenda");
         _getch();
     }
 };
@@ -245,24 +297,24 @@ void order(Car *car, bool isEng)
 void orderSummary(Car car, bool isEng)
 {
     printf("--------------------------------------------------------\n");
-    printf("                        %s                                  \n", isEng ? "Order Summary" : "Resumo do pedido");
+    printf("%s                                                      \n", isEng ? "Order Summary" : "Resumo do pedido");
     printf("--------------------------------------------------------\n");
-    printf("%-10s %-35s %5d€\n", isEng ? "Model:" : "Modelo:", car.model.option.option, car.model.price);
-    printf("%-10s %-35s %5d€\n", isEng ? "Color:" : "Cor:", car.color.option.option, car.color.price);
-    printf("%-10s %-35s %5d€\n", isEng ? "Rims:" : "Jantes:", car.rims.option.option, car.rims.price);
-    printf("%-10s %-35s %5d€\n", isEng ? "Windows:" : "janelas:", car.windows.option.option, car.windows.price);
-    printf("%-10s %-35s %5d€\n", isEng ? "Bodykit:" : "Kit:", car.kit.option.option, car.kit.price);
-    printf("%-10s %-35s %5d€\n", isEng ? "Seats:" : "Bancos:", car.seats.option.option, car.seats.price);
-    printf("%-10s %-35s %5d€\n", isEng ? "Radio:" : "Radio:", car.radio.option.option, car.radio.price);
-    printf("%-10s %-35s %5d€\n", isEng ? "Dashboard:" : "Mostrador:", car.dashboard.option.option, car.dashboard.price);
-    printf("%-10s %-35s %5d€\n", isEng ? "Motor:" : "Motor:", car.motor.option.option, car.motor.price);
-    printf("-----------------------------------------------------------\n");
+    printf("%-10s %-*s %5d€\n", isEng ? "Model:" : "Modelo:",35 + sepecialCars(car.model.option.option), car.model.option.option, car.model.price);
+    printf("%-10s %-*s %5d€\n", isEng ? "Color:" : "Cor:",35 + sepecialCars(car.color.option.option), car.color.option.option, car.color.price);
+    printf("%-10s %-*s %5d€\n", isEng ? "Rims:" : "Jantes:",35 + sepecialCars(car.rims.option.option), car.rims.option.option, car.rims.price);
+    printf("%-10s %-*s %5d€\n", isEng ? "Windows:" : "janelas:",35 + sepecialCars(car.windows.option.option), car.windows.option.option, car.windows.price);
+    printf("%-10s %-*s %5d€\n", isEng ? "Bodykit:" : "Kit:",35 + sepecialCars(car.kit.option.option), car.kit.option.option, car.kit.price);
+    printf("%-10s %-*s %5d€\n", isEng ? "Seats:" : "Bancos:",35 + sepecialCars(car.seats.option.option), car.seats.option.option, car.seats.price);
+    printf("%-10s %-*s %5d€\n", isEng ? "Radio:" : "Radio:",35 + sepecialCars(car.radio.option.option), car.radio.option.option, car.radio.price);
+    printf("%-10s %-*s %5d€\n", isEng ? "Dashboard:" : "Mostrador:",35 + sepecialCars(car.dashboard.option.option), car.dashboard.option.option, car.dashboard.price);
+    printf("%-10s %-*s %5d€\n", isEng ? "Motor:" : "Motor:",35 + sepecialCars(car.motor.option.option), car.motor.option.option, car.motor.price);
+    printf("--------------------------------------------------------\n");
     printf("%-41s %10.2f€\n", isEng ? "Subtotal:" : "Subtotal:", (double)car.price);
     printf("%-41s %10.2f€\n", isEng ? "Taxes:" : "Imposto:", car.price * 0.23);
     printf("%-41s %10.2f€\n", isEng ? "Total:" : "Total:", car.price + car.price * 0.23);
-    printf("-----------------------------------------------------------\n");
+    printf("--------------------------------------------------------\n");
     printf("%-27s %25s\n", isEng ? "Name:" : "Nome:", car.owner);
-    printf("%-27s %25s\n", isEng ? "Payment method:" : "Metodo de pagamento:", car.paymentMethod.option);
+    printf("%-27s %25s\n", isEng ? "Payment method:" : "Método de pagamento:", car.paymentMethod.option);
 }
 
 // funçao para ir verificar o stock apos setup completo e mostrar o sumario do setup
@@ -356,25 +408,25 @@ int checkStock(Car *car, bool isEng)
     {
         system("cls");
         printf("--------------------------------------------------------\n");
-        printf("                        %s                                  \n", isEng ? "Order Summary" : "Resumo do pedido");
+        printf("%s                                                      \n", isEng ? "Order Summary" : "Resumo do pedido");
         printf("--------------------------------------------------------\n");
-        printf("%-10s %-35s %5d€\n", isEng ? "Model:" : "Modelo:", car->model.option.option, car->model.price);
-        printf("%-10s %-35s %5d€ | %d\n", isEng ? "Color:" : "Cor:", car->color.option.option, car->color.price, colorStock[car->color.option.id - 1][1] < 1 ? colorStock[car->color.option.id - 1][3] : 0);
-        printf("%-10s %-35s %5d€ | %d\n", isEng ? "Rims:" : "Jantes:", car->rims.option.option, car->rims.price, rimStock[car->rims.option.id - 1][1] < 1 ? rimStock[car->rims.option.id - 1][3] : 0);
-        printf("%-10s %-35s %5d€ | %d\n", isEng ? "Windows:" : "janelas:", car->windows.option.option, car->windows.price, windowStock[car->windows.option.id - 1][1] < 1 ? windowStock[car->windows.option.id - 1][3] : 0);
-        printf("%-10s %-35s %5d€ | %d\n", isEng ? "Bodykit:" : "Kit:", car->kit.option.option, car->kit.price, kitStock[car->kit.option.id - 1][1] < 1 ? kitStock[car->kit.option.id - 1][3] : 0);
-        printf("%-10s %-35s %5d€ | %d\n", isEng ? "Seats:" : "Bancos:", car->seats.option.option, car->seats.price, seatStock[car->seats.option.id - 1][1] < 1 ? seatStock[car->seats.option.id - 1][3] : 0);
-        printf("%-10s %-35s %5d€ | %d\n", isEng ? "Radio:" : "Radio:", car->radio.option.option, car->radio.price, radioStock[car->radio.option.id - 1][1] < 1 ? radioStock[car->radio.option.id - 1][3] : 0);
-        printf("%-10s %-35s %5d€ | %d\n", isEng ? "Dashboard:" : "Mostrador:", car->dashboard.option.option, car->dashboard.price, dashboardStock[car->dashboard.option.id - 1][1] < 1 ? dashboardStock[car->dashboard.option.id - 1][3] : 0);
-        printf("%-10s %-35s %5d€ | %d\n", isEng ? "Motor:" : "Motor:", car->motor.option.option, car->motor.price, motorStock[car->motor.option.id - 1][1] < 1 ? motorStock[car->motor.option.id - 1][3] : 0);
-        printf("-----------------------------------------------------------\n");
+        printf("%-10s %-*s %5d€\n", isEng ? "Model:" : "Modelo:",35 + sepecialCars(car->model.option.option), car->model.option.option, car->model.price);
+        printf("%-10s %-*s %5d€ | %d\n", isEng ? "Color:" : "Cor:",35 + sepecialCars(car->color.option.option), car->color.option.option, car->color.price, colorStock[car->color.option.id - 1][1] < 1 ? colorStock[car->color.option.id - 1][3] : 0);
+        printf("%-10s %-*s %5d€ | %d\n", isEng ? "Rims:" : "Jantes:",35 + sepecialCars(car->rims.option.option), car->rims.option.option, car->rims.price, rimStock[car->rims.option.id - 1][1] < 1 ? rimStock[car->rims.option.id - 1][3] : 0);
+        printf("%-10s %-*s %5d€ | %d\n", isEng ? "Windows:" : "janelas:",35 + sepecialCars(car->windows.option.option), car->windows.option.option, car->windows.price, windowStock[car->windows.option.id - 1][1] < 1 ? windowStock[car->windows.option.id - 1][3] : 0);
+        printf("%-10s %-*s %5d€ | %d\n", isEng ? "Bodykit:" : "Kit:",35 + sepecialCars(car->kit.option.option), car->kit.option.option, car->kit.price, kitStock[car->kit.option.id - 1][1] < 1 ? kitStock[car->kit.option.id - 1][3] : 0);
+        printf("%-10s %-*s %5d€ | %d\n", isEng ? "Seats:" : "Bancos:",35 + sepecialCars(car->seats.option.option), car->seats.option.option, car->seats.price, seatStock[car->seats.option.id - 1][1] < 1 ? seatStock[car->seats.option.id - 1][3] : 0);
+        printf("%-10s %-*s %5d€ | %d\n", isEng ? "Radio:" : "Radio:",35 + sepecialCars(car->radio.option.option), car->radio.option.option, car->radio.price, radioStock[car->radio.option.id - 1][1] < 1 ? radioStock[car->radio.option.id - 1][3] : 0);
+        printf("%-10s %-*s %5d€ | %d\n", isEng ? "Dashboard:" : "Mostrador:",35 + sepecialCars(car->dashboard.option.option), car->dashboard.option.option, car->dashboard.price, dashboardStock[car->dashboard.option.id - 1][1] < 1 ? dashboardStock[car->dashboard.option.id - 1][3] : 0);
+        printf("%-10s %-*s %5d€ | %d\n", isEng ? "Motor:" : "Motor:",35 + sepecialCars(car->motor.option.option), car->motor.option.option, car->motor.price, motorStock[car->motor.option.id - 1][1] < 1 ? motorStock[car->motor.option.id - 1][3] : 0);
+        printf("--------------------------------------------------------\n");
         printf("%-41s %10.2f€\n", isEng ? "Subtotal:" : "Subtotal:", (double)finalPrice);
         printf("%-41s %10.2f€\n", isEng ? "Taxes:" : "Imposto:", finalPrice * 0.23);
         printf("%-41s %10.2f€\n", isEng ? "Total:" : "Total:", finalPrice + finalPrice * 0.23);
         printf("%-42s %10d\n", isEng ? "Delivery time (days):" : "Tempo para entrega (dias):", deliveryTime + assemblingMargin);
-        printf("-----------------------------------------------------------\n");
-        printf("                        %s %s                              \n", currentSelection == 0 ? ">" : " ", isEng ? "Switch parts":"Alterar");
-        printf("                        %s %s                              \n", currentSelection == 1 ? ">" : " ", isEng ? "Confirm":"Confirmar");
+        printf("--------------------------------------------------------\n");
+        printf("%s %s                                                   \n", currentSelection == 0 ? ">" : " ", isEng ? "Switch parts":"Alterar");
+        printf("%s %s                                                   \n", currentSelection == 1 ? ">" : " ", isEng ? "Confirm":"Confirmar");
         int c = _getch();
         if (c == 224)
         {
@@ -407,8 +459,8 @@ int partSelector(const char *title, CarPartOption options[], int quantOptions, b
         printf("---------------------------------------------\n");
         for (int i = 0; i < quantOptions; i++)
         {
-            printf("%s %-35s %5d€ %s\n", i == currentSelection ? ">" : " ", options[i].option.option, options[i].price, *options[i].stock < 1 ? isEng ? "(Not in stock)" : "(Fora de stock)" : "");
-        }
+            printf("%s %-*s %d€ %s\n", i == currentSelection ? ">" : " ", 35 + sepecialCars(options[i].option.option) ,options[i].option.option ,options[i].price, *options[i].stock < 1 ? isEng ? "(Not in stock)" : "(Fora de stock)" : "");
+        }          
 
         int c = _getch();
 
@@ -471,9 +523,9 @@ int main(void)
         {2, isEng ? "Rims" : "Jantes"},
         {3, isEng ? "Windows" : "Janelas"},
         {4, isEng ? "Seats" : "Bancos"},
-        {5, isEng ? "Radio" : "Radio"},
+        {5, isEng ? "Radio" : "Rádio"},
         {6, isEng ? "Dashboard" : "Mostrador"},
-        {7, isEng ? "Bodykit" : "Kit de carrocaria"},
+        {7, isEng ? "Bodykit" : "Kit de carroçaria"},
         {8, isEng ? "Engine" : "Motor"}};
 
     Option exterior[QUANT_OPT_EXTERIOR] = {
@@ -484,12 +536,12 @@ int main(void)
 
     Option interior[QUANT_OPT_INTERIOR] = {
         {1, isEng ? "Seats" : "Bancos"},
-        {2, isEng ? "Radio" : "Radio"},
+        {2, isEng ? "Radio" : "Rádio"},
         {3, isEng ? "Dashboard" : "Mostrador"},
         {4, isEng ? "Next" : "Próximo"}};
 
     Option extras[QUANT_OPT_EXTRAS] = {
-        {1, isEng ? "Bodykit" : "Kit de carrocaria"},
+        {1, isEng ? "Bodykit" : "Kit de carroçaria"},
         {2, isEng ? "Engine" : "Motor"},
         {3, isEng ? "Next" : "Próximo"}};
 
@@ -498,14 +550,14 @@ int main(void)
         {{2, isEng ? "In development" : "Em desenvolvimento"}, &modelStock[1][1]}};
 
     CarPartOption colors[QUANT_COLORS] = {
-        {{1, isEng ? "Black hawk" : "Falcao negro"}, &colorStock[0][1], colorStock[0][2]},
-        {{2, isEng ? "Atlantic blue" : "Azul atlantico"}, &colorStock[1][1], colorStock[1][2]},
+        {{1, isEng ? "Black hawk" : "Falcão negro"}, &colorStock[0][1], colorStock[0][2]},
+        {{2, isEng ? "Atlantic blue" : "Azul atlântico"}, &colorStock[1][1], colorStock[1][2]},
         {{3, isEng ? "Polar white" : "Branco polar"}, &colorStock[2][1], colorStock[2][2]},
         {{4, isEng ? "Apex green (Limited)" : "Verde predador (Limitada)"}, &colorStock[3][1], colorStock[3][2]}};
 
     CarPartOption rims[QUANT_RIMS] = {
         {{1, isEng ? "Default" : "Origem"}, &rimStock[0][1], rimStock[0][2]},
-        {{2, isEng ? "Launch Edition (Limited)" : "Edicao de lancamento (Limitadas)"}, &rimStock[1][1], rimStock[1][2]},
+        {{2, isEng ? "Launch Edition (Limited)" : "Especiais de lançamento (Limitadas)"}, &rimStock[1][1], rimStock[1][2]},
         {{3, isEng ? "Japan Racing" : "Japan Racing"}, &rimStock[2][1], rimStock[2][2]}};
     CarPartOption windows[QUANT_WINDOWS] = {
         {{1, isEng ? "Regular" : "Normais"}, &windowStock[0][1], windowStock[0][2]},
@@ -514,11 +566,11 @@ int main(void)
     CarPartOption seats[QUANT_SEATS] = {
         {{1, isEng ? "Default" : "Originais"}, &seatStock[0][1], seatStock[0][2]},
         {{2, isEng ? "Leather seats" : "Bancos de couro"}, &seatStock[1][1], seatStock[1][2]},
-        {{3, isEng ? "Alcantara Bucket seats" : "Bancos baquet de Alcantara"}, &seatStock[2][1], seatStock[2][2]}};
+        {{3, isEng ? "Alcantara Bucket seats" : "Bancos baquet de Alcântara"}, &seatStock[2][1], seatStock[2][2]}};
 
     CarPartOption radio[QUANT_RADIO] = {
         {{1, isEng ? "Default" : "Original"}, &radioStock[0][1], radioStock[0][2]},
-        {{2, isEng ? "2DIN Radio" : "2DIN Radio"}, &radioStock[1][1], radioStock[1][2]},
+        {{2, isEng ? "2DIN Radio" : "2DIN Rádio"}, &radioStock[1][1], radioStock[1][2]},
         {{3, isEng ? "Android Auto/CarPlay" : "Android Auto/CarPlay"}, &radioStock[2][1], radioStock[2][2]}};
 
     CarPartOption dashboard[QUANT_DASHBOARD] = {
@@ -716,14 +768,14 @@ int main(void)
             {
                 system("cls");
                 printf("-------------------------------------------------------------\n");
-                printf("                           %s                                \n", isEng ? "Exterior" : "Exterior");
+                printf("%s                                                           \n", isEng ? "Exterior" : "Exterior");
                 printf("-------------------------------------------------------------\n");
-                printf("%-15s %-35s %5d€\n", isEng ? "Color:" : "Cor:", newCar.color.option.option, newCar.color.price);
-                printf("%-15s %-35s %5d€\n", isEng ? "Rims:" : "Jantes:", newCar.rims.option.option, newCar.rims.price);
-                printf("%-15s %-35s %5d€\n", isEng ? "Windows:" : "Janelas:", newCar.windows.option.option, newCar.windows.price);
-                printf("------------------------------------------------------------\n");
-                printf("                          %s %s                              \n", currentSelection == 0 ? ">" : " ", isEng ? "Go Back" : "Voltar atrás");
-                printf("                          %s %s                              \n", currentSelection == 1 ? ">" : " ", isEng ? "Continue" : "Continuar");
+                printf("%-15s %-*s %5d€\n", isEng ? "Color:" : "Cor:",35 + sepecialCars(newCar.color.option.option), newCar.color.option.option, newCar.color.price);
+                printf("%-15s %-*s %5d€\n", isEng ? "Rims:" : "Jantes:",35 + sepecialCars(newCar.rims.option.option), newCar.rims.option.option, newCar.rims.price);
+                printf("%-15s %-*s %5d€\n", isEng ? "Windows:" : "Janelas:",35 + sepecialCars(newCar.windows.option.option), newCar.windows.option.option, newCar.windows.price);
+                printf("-------------------------------------------------------------\n");
+                printf("%s %s                                                        \n", currentSelection == 0 ? ">" : " ", isEng ? "Go Back" : "Voltar atrás");
+                printf("%s %s                                                        \n", currentSelection == 1 ? ">" : " ", isEng ? "Continue" : "Continuar");
 
                 int c = _getch();
 
@@ -806,14 +858,14 @@ int main(void)
             {
                 system("cls");
                 printf("-------------------------------------------------------------\n");
-                printf("                           %s                                \n", isEng ? "Exterior" : "Exterior");
+                printf("%s                                                           \n", isEng ? "Interior" : "Interior");
                 printf("-------------------------------------------------------------\n");
-                printf("%-15s %-35s %5d€\n", isEng ? "Seats:" : "Bancos:", newCar.seats.option.option, newCar.seats.price);
-                printf("%-15s %-35s %5d€\n", isEng ? "Radio:" : "Radio:", newCar.radio.option.option, newCar.radio.price);
-                printf("%-15s %-35s %5d€\n", isEng ? "Dashboard:" : "Mostrador:", newCar.dashboard.option.option, newCar.dashboard.price);
-                printf("------------------------------------------------------------\n");
-                printf("                          %s %s                              \n", currentSelection == 0 ? ">" : " ", isEng ? "Go Back" : "Voltar atrás");
-                printf("                          %s %s                              \n", currentSelection == 1 ? ">" : " ", isEng ? "Continue" : "Continuar");
+                printf("%-15s %-*s %5d€\n", isEng ? "Seats:" : "Bancos:",35 + sepecialCars(newCar.seats.option.option), newCar.seats.option.option, newCar.seats.price);
+                printf("%-15s %-*s %5d€\n", isEng ? "Radio:" : "Radio:",35 + sepecialCars(newCar.radio.option.option), newCar.radio.option.option, newCar.radio.price);
+                printf("%-15s %-*s %5d€\n", isEng ? "Dashboard:" : "Mostrador:",35 + sepecialCars(newCar.dashboard.option.option), newCar.dashboard.option.option, newCar.dashboard.price);
+                printf("-------------------------------------------------------------\n");
+                printf("%s %s                                                        \n", currentSelection == 0 ? ">" : " ", isEng ? "Go Back" : "Voltar atrás");
+                printf("%s %s                                                        \n", currentSelection == 1 ? ">" : " ", isEng ? "Continue" : "Continuar");
 
                 int c = _getch();
                 if (c == 224)
@@ -892,13 +944,13 @@ int main(void)
             {
                 system("cls");
                 printf("-------------------------------------------------------------\n");
-                printf("                           %s                                \n", isEng ? "Exterior" : "Exterior");
+                printf("%s                                                           \n", isEng ? "Extras" : "Extras");
                 printf("-------------------------------------------------------------\n");
-                printf("%-15s %-35s %5d€\n", isEng ? "Bodykit:" : "Kit:", newCar.kit.option.option, newCar.kit.price);
-                printf("%-15s %-35s %5d€\n", isEng ? "Motor:" : "Motor:", newCar.motor.option.option, newCar.motor.price);
-                printf("------------------------------------------------------------\n");
-                printf("                          %s %s                              \n", currentSelection == 0 ? ">" : " ", isEng ? "Go Back" : "Voltar atrás");
-                printf("                          %s %s                              \n", currentSelection == 1 ? ">" : " ", isEng ? "Continue" : "Continuar");
+                printf("%-15s %-*s %5d€\n", isEng ? "Bodykit:" : "Kit:",35 + sepecialCars(newCar.kit.option.option), newCar.kit.option.option, newCar.kit.price);
+                printf("%-15s %-*s %5d€\n", isEng ? "Motor:" : "Motor:",35 + sepecialCars(newCar.kit.option.option), newCar.motor.option.option, newCar.motor.price);
+                printf("-------------------------------------------------------------\n");
+                printf("%s %s                                                        \n", currentSelection == 0 ? ">" : " ", isEng ? "Go Back" : "Voltar atrás");
+                printf("%s %s                                                        \n", currentSelection == 1 ? ">" : " ", isEng ? "Continue" : "Continuar");
 
                 int c = _getch();
                 if (c == 224)
