@@ -55,7 +55,7 @@ typedef struct
     int deliveryTime;
 } Car;
 
-Option langs[QUANT_LANGS] = {{1, "Português"}, {2, "English"}, {3, "Quit"}};
+Option langs[QUANT_LANGS] = {{1, "Português"}, {2, "English"}, {3, "Quit/Sair"}};
 
 // struct carro inicializado vazio
 Car orders[10] = {0};
@@ -164,23 +164,27 @@ int sepecialCars(const char *word){
         count++;
        }
 
-
-
-
-       
-
-    
     return count;
 }
 
+void stage(bool isEng, int stage){
+    if(isEng){
+        printf("%s ---- %s ---- %s ---- %s ---- %s\n",stage == 1 ? "[Exterior]":"Exterior",stage == 2 ? "[Interior]":"Interior",stage == 3 ? "[Extras]":"Extras",stage == 4 ? "[Confirmation]":"Confirmation", stage == 5 ? "[Payment]":"Payment");
+    }else{
+        printf("%s ---- %s ---- %s ---- %s ---- %s\n",stage == 1 ? "[Exterior]":"Exterior",stage == 2 ? "[Interior]":"Interior",stage == 3 ? "[Extras]":"Extras",stage == 4 ? "[Confirmação]":"Confirmação",stage == 5 ? "[Pagamento]":"Pagamento");    }
+
+}
+
 // funçao para criar menus, com titulo e opcoes dinamicas
-int menu(const char *title, Option options[], int quantOptions)
+int menu(const char *title,Option options[], int quantOptions,bool isEng, int currentStage)
 {
     while (1)
     {
         system("cls");
-        printf("%s\n", title);
-        printf("---------------------------------------------\n");
+        stage(isEng,currentStage);
+        printf("\n");
+        printf("%s\n",title);
+        printf("-------------------------------------------------------------\n");
         for (int i = 0; i < quantOptions; i++)
         {
             printf("%s %s\n", i == currentSelection ? ">" : " ", options[i].option);
@@ -257,7 +261,7 @@ void order(Car *car, bool isEng)
 
     system("cls");
     currentSelection = 0;
-    int paymentMethod = menu(isEng ? "Choose the payment method" : "Escolha o método de pagamento", paymentOptions, QUANT_PAYMENT_OPT);
+    int paymentMethod = menu(isEng? "Payment method":"Método de pagamento",paymentOptions, QUANT_PAYMENT_OPT,isEng,5);
 
     switch (paymentMethod)
     {
@@ -318,7 +322,7 @@ void orderSummary(Car car, bool isEng)
 }
 
 // funçao para ir verificar o stock apos setup completo e mostrar o sumario do setup
-int checkStock(Car *car, bool isEng)
+int checkStock(Car *car, bool isEng,int currentStage)
 {
 
     int assemblingMargin = 10;
@@ -407,6 +411,7 @@ int checkStock(Car *car, bool isEng)
     while (1)
     {
         system("cls");
+        stage(isEng,currentStage);
         printf("--------------------------------------------------------\n");
         printf("%s                                                      \n", isEng ? "Order Summary" : "Resumo do pedido");
         printf("--------------------------------------------------------\n");
@@ -450,13 +455,15 @@ int checkStock(Car *car, bool isEng)
 }
 
 // funcao para criar menus especificamente para partes do veiculo, inclui verificaçao ao stock para mostrar se esta disponivel ou nao e preço
-int partSelector(const char *title, CarPartOption options[], int quantOptions, bool isEng)
+int partSelector(const char *title, CarPartOption options[], int quantOptions, bool isEng,int currentStage)
 {
     while (1)
     {
         system("cls");
-        printf("%s\n", title);
-        printf("---------------------------------------------\n");
+        stage(isEng,currentStage);
+        printf("\n");
+        printf("%s\n",title);
+        printf("-------------------------------------------------------------\n");
         for (int i = 0; i < quantOptions; i++)
         {
             printf("%s %-*s %d€ %s\n", i == currentSelection ? ">" : " ", 35 + sepecialCars(options[i].option.option) ,options[i].option.option ,options[i].price, *options[i].stock < 1 ? isEng ? "(Not in stock)" : "(Fora de stock)" : "");
@@ -494,9 +501,39 @@ int main(void)
     bool isEng = true;
 
     // seletor da linguagem
-    int selectLanguage = menu("Welcome to APX, please select the language", langs, QUANT_LANGS);
+    while (1)
+    {
+        system("cls");
+        printf("Escolha a linguagem / Select the language\n");
+        printf("---------------------------------------------\n");
+        for (int i = 0; i < QUANT_LANGS; i++)
+        {
+            printf("%s %s\n", i == currentSelection ? ">" : " ", langs[i].option);
+        }
 
-    switch (selectLanguage)
+        int c = _getch();
+
+        if (c == 224)
+        {
+            c = _getch();
+
+            if (c == 72 && currentSelection > 0)
+            {
+                currentSelection--;
+            }
+            if (c == 80 && currentSelection < QUANT_LANGS - 1)
+            {
+                currentSelection++;
+            }
+        }
+
+        else if (c == 13)
+        {
+            break;;
+        }
+    }
+
+    switch (currentSelection)
     {
     case 0:
         isEng = false;
@@ -692,7 +729,7 @@ int main(void)
         {
             system("cls");
 
-            currentSelection = partSelector(isEng ? "Select the model" : "Seleciona o modelo", modelos, QUANT_MODELOS, isEng);
+            currentSelection = partSelector(isEng ? "Model" : "Modelo", modelos, QUANT_MODELOS, isEng,0);
             if (currentSelection == 1)
             {
                 system("cls");
@@ -717,24 +754,24 @@ int main(void)
             while (1)
             {
                 system("cls");
-                int selectExterior = menu(isEng ? "Okay let's start with the exterior" : "Okay vamos começar pelo exterior", exterior, QUANT_OPT_EXTERIOR);
+                int selectExterior = menu(isEng ? "Exterior":"Exterior",exterior, QUANT_OPT_EXTERIOR,isEng,1);
                 system("cls");
                 switch (selectExterior)
                 {
                 case 0:
-                    currentSelection = partSelector(isEng ? "Color Selection" : "Escolha da cor", colors, QUANT_COLORS, isEng);
+                    currentSelection = partSelector(isEng ? "Color" : "Cor", colors, QUANT_COLORS, isEng,1);
                     newCar.color = colors[currentSelection];
                     currentSelection = 0;
                     break;
                 case 1:
                     currentSelection = 0;
-                    currentSelection = partSelector(isEng ? "Rim Selection" : "Escolha as jantes", rims, QUANT_RIMS, isEng);
+                    currentSelection = partSelector(isEng ? "Rims" : "Jantes", rims, QUANT_RIMS, isEng,1);
                     newCar.rims = rims[currentSelection];
                     currentSelection = 1;
                     break;
                 case 2:
                     currentSelection = 0;
-                    currentSelection = partSelector(isEng ? "Window Selection" : "Escolha as janelas", windows, QUANT_WINDOWS, isEng);
+                    currentSelection = partSelector(isEng ? "Windows" : "Janelas", windows, QUANT_WINDOWS, isEng,1);
                     newCar.windows = windows[currentSelection];
                     currentSelection = 2;
                     break;
@@ -766,9 +803,11 @@ int main(void)
             // sumario das escolhas do exterior, permite voltar atras
             while (1)
             {
+                
                 system("cls");
-                printf("-------------------------------------------------------------\n");
-                printf("%s                                                           \n", isEng ? "Exterior" : "Exterior");
+                stage(isEng,1);
+                printf("\n");
+                printf("%s\n", isEng ? "Exterior" : "Exterior");
                 printf("-------------------------------------------------------------\n");
                 printf("%-15s %-*s %5d€\n", isEng ? "Color:" : "Cor:",35 + sepecialCars(newCar.color.option.option), newCar.color.option.option, newCar.color.price);
                 printf("%-15s %-*s %5d€\n", isEng ? "Rims:" : "Jantes:",35 + sepecialCars(newCar.rims.option.option), newCar.rims.option.option, newCar.rims.price);
@@ -811,24 +850,24 @@ int main(void)
             while (1)
             {
                 system("cls");
-                int selectInterior = menu(isEng ? "Now let's move on to the interior" : "Agora vamos passar para o interior", interior, QUANT_OPT_INTERIOR);
+                int selectInterior = menu(isEng ? "Interior":"Interior",interior, QUANT_OPT_INTERIOR,isEng,2);
                 system("cls");
                 switch (selectInterior)
                 {
                 case 0:
-                    currentSelection = partSelector(isEng ? "Seat Selection" : "Escolha os bancos", seats, QUANT_SEATS, isEng);
+                    currentSelection = partSelector(isEng ? "Seats" : "Bancos", seats, QUANT_SEATS, isEng,2);
                     newCar.seats = seats[currentSelection];
                     currentSelection = 0;
                     break;
                 case 1:
                     currentSelection = 0;
-                    currentSelection = partSelector(isEng ? "Radio Selection" : "Escolha o rádio", radio, QUANT_RADIO, isEng);
+                    currentSelection = partSelector(isEng ? "Radio" : "Rádio", radio, QUANT_RADIO, isEng,2);
                     newCar.radio = radio[currentSelection];
                     currentSelection = 1;
                     break;
                 case 2:
                     currentSelection = 0;
-                    currentSelection = partSelector(isEng ? "Dashboard Selection" : "Escolha o mostrador", dashboard, QUANT_DASHBOARD, isEng);
+                    currentSelection = partSelector(isEng ? "Dashboard" : "Mostrador", dashboard, QUANT_DASHBOARD, isEng,2);
                     newCar.dashboard = dashboard[currentSelection];
                     currentSelection = 2;
                     break;
@@ -856,9 +895,11 @@ int main(void)
             // resumo das escolhas do interior, permite voltar ao inicio da seccao
             while (1)
             {
+                
                 system("cls");
-                printf("-------------------------------------------------------------\n");
-                printf("%s                                                           \n", isEng ? "Interior" : "Interior");
+                stage(isEng,2);
+                printf("\n");
+                printf("%s\n", isEng ? "Interior" : "Interior");
                 printf("-------------------------------------------------------------\n");
                 printf("%-15s %-*s %5d€\n", isEng ? "Seats:" : "Bancos:",35 + sepecialCars(newCar.seats.option.option), newCar.seats.option.option, newCar.seats.price);
                 printf("%-15s %-*s %5d€\n", isEng ? "Radio:" : "Radio:",35 + sepecialCars(newCar.radio.option.option), newCar.radio.option.option, newCar.radio.price);
@@ -901,19 +942,19 @@ int main(void)
             // seletores extras
             while (1)
             {
-                int selectExtras = menu(isEng ? "let's move on to the extras" : "Vamos avançar para os extras", extras, QUANT_OPT_EXTRAS);
+                int selectExtras = menu(isEng ? "Extras":"Extras",extras, QUANT_OPT_EXTRAS,isEng,3);
 
                 switch (selectExtras)
                 {
                 case 0:
                     currentSelection = 0;
-                    currentSelection = partSelector(isEng ? "Choose a BodyKit" : "Escolhe um BodyKit", kit, QUANT_KIT, isEng);
+                    currentSelection = partSelector(isEng ? "BodyKit" : "BodyKit", kit, QUANT_KIT, isEng,3);
                     newCar.kit = kit[currentSelection];
                     currentSelection = 0;
                     break;
                 case 1:
                     currentSelection = 0;
-                    currentSelection = partSelector(isEng ? "Choose a motor" : "Escolhe um motor", motor, QUANT_MOTOR, isEng);
+                    currentSelection = partSelector(isEng ? "Motor" : "Motor", motor, QUANT_MOTOR, isEng,3);
                     newCar.motor = motor[currentSelection];
                     currentSelection = 1;
                     break;
@@ -942,9 +983,12 @@ int main(void)
             // sumario dos extras, permite voltar atras
             while (1)
             {
+                
                 system("cls");
-                printf("-------------------------------------------------------------\n");
-                printf("%s                                                           \n", isEng ? "Extras" : "Extras");
+                stage(isEng,3);
+               
+                printf("%s\n", isEng ? "Extras" : "Extras");
+                printf("\n");
                 printf("-------------------------------------------------------------\n");
                 printf("%-15s %-*s %5d€\n", isEng ? "Bodykit:" : "Kit:",35 + sepecialCars(newCar.kit.option.option), newCar.kit.option.option, newCar.kit.price);
                 printf("%-15s %-*s %5d€\n", isEng ? "Motor:" : "Motor:",35 + sepecialCars(newCar.kit.option.option), newCar.motor.option.option, newCar.motor.price);
@@ -981,7 +1025,7 @@ int main(void)
         // confirmaçao da encomenda e verificaçao do stock, permite alterar partes
         while (1)
         {
-            int confirmation = checkStock(&newCar, isEng);
+            int confirmation = checkStock(&newCar, isEng,4);
             if (confirmation == 1)
             {
                 break;
@@ -993,8 +1037,11 @@ int main(void)
                 //alterar uma parte especifica
                 while (1)
                 {
+                    
                     system("cls");
-                    printf("%s\n",isEng ? "What do you want to change?":"O que queres mudar?");
+                    stage(isEng,4);
+                    printf("\n");
+                    printf("%s\n",isEng ? "Switch part":"Alterar");
                     printf("-----------------------------------\n");
                     for (int i = 0; i < QUANT_ALL_OPTS; i++)
                     {
@@ -1022,56 +1069,56 @@ int main(void)
                         {
                         case 0:
                             currentSelection = 0;
-                            currentSelection = partSelector(isEng ? "Color Selection" : "Escolha da cor", colors, QUANT_COLORS, isEng);
+                            currentSelection = partSelector(isEng ? "Color Selection" : "Escolha da cor", colors, QUANT_COLORS, isEng,4);
                             newCar.color = colors[currentSelection];
                             currentSelection = 0;
                             break;
 
                         case 1:
                             currentSelection = 0;
-                            currentSelection = partSelector(isEng ? "Rim Selection" : "Escolha as jantes", rims, QUANT_RIMS, isEng);
+                            currentSelection = partSelector(isEng ? "Rim Selection" : "Escolha as jantes", rims, QUANT_RIMS, isEng,4);
                             newCar.rims = rims[currentSelection];
                             currentSelection = 1;
                             break;
 
                         case 2:
                             currentSelection = 0;
-                            currentSelection = partSelector(isEng ? "Window Selection" : "Escolha as janelas", windows, QUANT_WINDOWS, isEng);
+                            currentSelection = partSelector(isEng ? "Window Selection" : "Escolha as janelas", windows, QUANT_WINDOWS, isEng,4);
                             newCar.windows = windows[currentSelection];
                             currentSelection = 2;
                             break;
 
                         case 3:
                             currentSelection = 0;
-                            currentSelection = partSelector(isEng ? "Seat Selection" : "Escolha os bancos", seats, QUANT_SEATS, isEng);
+                            currentSelection = partSelector(isEng ? "Bancos" : "Seats", seats, QUANT_SEATS, isEng,4);
                             newCar.seats = seats[currentSelection];
                             currentSelection = 3;
                             break;
 
                         case 4:
                             currentSelection = 0;
-                            currentSelection = partSelector(isEng ? "Radio Selection" : "Escolha o rádio", radio, QUANT_RADIO, isEng);
+                            currentSelection = partSelector(isEng ? "Radio" : "Rádio", radio, QUANT_RADIO, isEng,4);
                             newCar.radio = radio[currentSelection];
                             currentSelection = 4;
                             break;
 
                         case 5:
                             currentSelection = 0;
-                            currentSelection = partSelector(isEng ? "Dashboard Selection" : "Escolha o mostrador", dashboard, QUANT_DASHBOARD, isEng);
+                            currentSelection = partSelector(isEng ? "Dashboard" : "Mostrador", dashboard, QUANT_DASHBOARD, isEng,4);
                             newCar.dashboard = dashboard[currentSelection];
                             currentSelection = 5;
                             break;
 
                         case 6:
                             currentSelection = 0;
-                            currentSelection = partSelector(isEng ? "Choose a BodyKit" : "Escolhe um BodyKit", kit, QUANT_KIT, isEng);
+                            currentSelection = partSelector(isEng ? "BodyKit" : "BodyKit", kit, QUANT_KIT, isEng,4);
                             newCar.kit = kit[currentSelection];
                             currentSelection = 6;
                             break;
 
                         case 7:
                             currentSelection = 0;
-                            currentSelection = partSelector(isEng ? "Choose a motor" : "Escolhe um motor", motor, QUANT_MOTOR, isEng);
+                            currentSelection = partSelector(isEng ? "Motor" : "Motor", motor, QUANT_MOTOR, isEng,4);
                             newCar.motor = motor[currentSelection];
                             currentSelection = 7;
                             break;
@@ -1095,7 +1142,7 @@ int main(void)
         {
             system("cls");
             printf("%s %d\n", isEng ? "Order number" : "Encomenda número", newCar.id);
-            printf("%s %s\n", currentSelection == 0 ? ">" : " ", isEng ? "Back to the begining" : "Voltar ao início");
+            printf("%s %s\n", currentSelection == 0 ? ">" : " ", isEng ? "Back to the begining" : "Voltar ao ínicio");
             printf("%s %s\n", currentSelection == 1 ? ">" : " ", isEng ? "Quit" : "Sair");
             int c = _getch();
             if (c == 224)
