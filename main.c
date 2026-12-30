@@ -380,7 +380,7 @@ int checkStock(Car *car, bool isEng,int currentStage)
     {
         if (dashboardStock[car->dashboard.option.id - 1][3] > deliveryTime)
         {
-            deliveryTime = dashboardStock[car->rims.option.id - 1][3];
+            deliveryTime = dashboardStock[car->dashboard.option.id - 1][3];
         };
     };
 
