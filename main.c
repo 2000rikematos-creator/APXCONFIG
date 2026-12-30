@@ -3,6 +3,7 @@
 #include <conio.h>
 #include <windows.h>
 #include <stdbool.h>
+#include <string.h>
 
 // variaveis de quantidades globais
 #define QUANT_LANGS 3
@@ -53,6 +54,9 @@ typedef struct
     int price;
     Option paymentMethod;
     int deliveryTime;
+    double IVA;
+    double priceAfterIVA;
+
 } Car;
 
 Option langs[QUANT_LANGS] = {{1, "Português"}, {2, "English"}, {3, "Quit/Sair"}};
@@ -217,7 +221,7 @@ int menu(const char *title,Option options[], int quantOptions,bool isEng, int cu
 void order(Car *car, bool isEng)
 {
 
-    Option paymentOptions[QUANT_OPT_INTERIOR] = {
+    Option paymentOptions[QUANT_PAYMENT_OPT] = {
         {1, isEng ? "Bank transfer" : "Transferencia bancária"},
         {2, isEng ? "Cash" : "Numerário"},
         {3, isEng ? "Credit" : "Crédito"}};
@@ -257,7 +261,7 @@ void order(Car *car, bool isEng)
     };
 
     printf("%s\n", isEng ? "Please input the client's name" : "Insira o nome do cliente");
-    scanf("%49s", car->owner);
+    scanf("%49[^\n]", car->owner);
 
     system("cls");
     currentSelection = 0;
@@ -314,8 +318,8 @@ void orderSummary(Car car, bool isEng)
     printf("%-10s %-*s %5d€\n", isEng ? "Motor:" : "Motor:",35 + sepecialCars(car.motor.option.option), car.motor.option.option, car.motor.price);
     printf("--------------------------------------------------------\n");
     printf("%-41s %10.2f€\n", isEng ? "Subtotal:" : "Subtotal:", (double)car.price);
-    printf("%-41s %10.2f€\n", isEng ? "Taxes:" : "Imposto:", car.price * 0.23);
-    printf("%-41s %10.2f€\n", isEng ? "Total:" : "Total:", car.price + car.price * 0.23);
+    printf("%-41s %10.2f€\n", isEng ? "Taxes:" : "Imposto:", car.IVA);
+    printf("%-41s %10.2f€\n", isEng ? "Total:" : "Total:", car.priceAfterIVA);
     printf("--------------------------------------------------------\n");
     printf("%-27s %25s\n", isEng ? "Name:" : "Nome:", car.owner);
     printf("%-27s %25s\n", isEng ? "Payment method:" : "Método de pagamento:", car.paymentMethod.option);
@@ -327,7 +331,7 @@ int checkStock(Car *car, bool isEng,int currentStage)
 
     int assemblingMargin = 10;
     int deliveryTime = 0;
-    int finalPrice = car->price;
+    int finalPrice = car->model.price;
 
     // Matriz do stock
     // id 0, quantidade 1, preço 2, prazo 3
@@ -406,6 +410,12 @@ int checkStock(Car *car, bool isEng,int currentStage)
 
     finalPrice = finalPrice + motorStock[car->motor.option.id - 1][2];
 
+
+    car->deliveryTime = deliveryTime + assemblingMargin;
+    car->price = finalPrice;
+    car->IVA = finalPrice*0.23;
+    car->priceAfterIVA = car->price + car->IVA;
+
     currentSelection = 0;
 
     while (1)
@@ -426,9 +436,9 @@ int checkStock(Car *car, bool isEng,int currentStage)
         printf("%-10s %-*s %5d€ | %d\n", isEng ? "Motor:" : "Motor:",35 + sepecialCars(car->motor.option.option), car->motor.option.option, car->motor.price, motorStock[car->motor.option.id - 1][1] < 1 ? motorStock[car->motor.option.id - 1][3] : 0);
         printf("--------------------------------------------------------\n");
         printf("%-41s %10.2f€\n", isEng ? "Subtotal:" : "Subtotal:", (double)finalPrice);
-        printf("%-41s %10.2f€\n", isEng ? "Taxes:" : "Imposto:", finalPrice * 0.23);
-        printf("%-41s %10.2f€\n", isEng ? "Total:" : "Total:", finalPrice + finalPrice * 0.23);
-        printf("%-42s %10d\n", isEng ? "Delivery time (days):" : "Tempo para entrega (dias):", deliveryTime + assemblingMargin);
+        printf("%-41s %10.2f€\n", isEng ? "Taxes:" : "Imposto:", car->IVA);
+        printf("%-41s %10.2f€\n", isEng ? "Total:" : "Total:", car->priceAfterIVA);
+        printf("%-42s %10d\n", isEng ? "Delivery time (days):" : "Tempo para entrega (dias):", car->deliveryTime);
         printf("--------------------------------------------------------\n");
         printf("%s %s                                                   \n", currentSelection == 0 ? ">" : " ", isEng ? "Switch parts":"Alterar");
         printf("%s %s                                                   \n", currentSelection == 1 ? ">" : " ", isEng ? "Confirm":"Confirmar");
@@ -447,10 +457,11 @@ int checkStock(Car *car, bool isEng,int currentStage)
         }
         else if (c == 13)
         {
+            
             break;
         }
     }
-    car->deliveryTime = deliveryTime + assemblingMargin;
+    
     return currentSelection;
 }
 
@@ -584,7 +595,7 @@ int main(void)
 
     CarPartOption modelos[QUANT_MODELOS] = {
         {{1, isEng ? "Classe A" : "Classe A"}, &modelStock[0][1], modelStock[0][2]},
-        {{2, isEng ? "In development" : "Em desenvolvimento"}, &modelStock[1][1]}};
+        {{2, isEng ? "In development" : "Em desenvolvimento"}, &modelStock[1][1], modelStock[1][2]}};
 
     CarPartOption colors[QUANT_COLORS] = {
         {{1, isEng ? "Black hawk" : "Falcão negro"}, &colorStock[0][1], colorStock[0][2]},
@@ -740,7 +751,7 @@ int main(void)
             else
             {
                 newCar.model = modelos[currentSelection];
-                newCar.price = 80000;
+                newCar.price = modelos[currentSelection].price;
                 currentSelection = 0;
                 system("cls");
                 break;
@@ -783,7 +794,7 @@ int main(void)
                     break;
                 }
 
-                if (currentSelection == 3)
+                if (selectExterior == 3)
                 {
                     // verificar que todas as partes foram escolhidas antes de avançar
                     if (newCar.color.option.id == 0 || newCar.rims.option.id == 0 || newCar.windows.option.id == 0)
@@ -876,7 +887,7 @@ int main(void)
                     break;
                 }
 
-                if (currentSelection == 3)
+                if (selectInterior == 3)
                 {
                     // verificar se esta completo antes de avançar
                     if (newCar.seats.option.id == 0 || newCar.radio.option.id == 0 || newCar.dashboard.option.id == 0)
@@ -991,7 +1002,7 @@ int main(void)
                 printf("\n");
                 printf("-------------------------------------------------------------\n");
                 printf("%-15s %-*s %5d€\n", isEng ? "Bodykit:" : "Kit:",35 + sepecialCars(newCar.kit.option.option), newCar.kit.option.option, newCar.kit.price);
-                printf("%-15s %-*s %5d€\n", isEng ? "Motor:" : "Motor:",35 + sepecialCars(newCar.kit.option.option), newCar.motor.option.option, newCar.motor.price);
+                printf("%-15s %-*s %5d€\n", isEng ? "Motor:" : "Motor:",35 + sepecialCars(newCar.motor.option.option), newCar.motor.option.option, newCar.motor.price);
                 printf("-------------------------------------------------------------\n");
                 printf("%s %s                                                        \n", currentSelection == 0 ? ">" : " ", isEng ? "Go Back" : "Voltar atrás");
                 printf("%s %s                                                        \n", currentSelection == 1 ? ">" : " ", isEng ? "Continue" : "Continuar");
@@ -1090,7 +1101,7 @@ int main(void)
 
                         case 3:
                             currentSelection = 0;
-                            currentSelection = partSelector(isEng ? "Bancos" : "Seats", seats, QUANT_SEATS, isEng,4);
+                            currentSelection = partSelector(isEng ? "Seats" : "Bancos", seats, QUANT_SEATS, isEng,4);
                             newCar.seats = seats[currentSelection];
                             currentSelection = 3;
                             break;
